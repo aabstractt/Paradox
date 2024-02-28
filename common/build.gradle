@@ -1,0 +1,14 @@
+plugins {
+    alias(libs.plugins.shadow)
+}
+
+dependencies {
+    compileOnly libs.googleCollections.get()
+    compileOnly libs.apacheCommons.get()
+}
+
+tasks {
+    assemble {
+        dependsOn(shadowJar)
+    }
+}
