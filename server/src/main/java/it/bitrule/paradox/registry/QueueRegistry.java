@@ -5,10 +5,10 @@ import it.bitrule.paradox.Paradox;
 import it.bitrule.paradox.object.QueueInfo;
 import it.bitrule.paradox.protocol.RequestPlayerStatusPacket;
 import it.bitrule.paradox.object.QueuePlayer;
-import it.bitrule.plorex.shared.PlorexAPI;
-import it.bitrule.plorex.shared.utils.concurrency.LocalConcurrentObjectCache;
-import it.bitrule.plorex.shared.utils.concurrency.ObjectCache;
-import it.bitrule.plorex.shared.utils.concurrency.Promise;
+import it.bitrule.stray.common.StrayAPI;
+import it.bitrule.stray.common.utils.concurrency.ConcurrentObjectCache;
+import it.bitrule.stray.common.utils.concurrency.ObjectCache;
+import it.bitrule.stray.common.utils.concurrency.Promise;
 import lombok.Data;
 import lombok.Getter;
 import lombok.NonNull;
@@ -21,11 +21,11 @@ public final class QueueRegistry {
     /**
      * The object cache of the queue player
      */
-    private final @NonNull ObjectCache<String, QueuePlayer> queuePlayerObjectCache = new LocalConcurrentObjectCache<>();
+    private final @NonNull ObjectCache<String, QueuePlayer> queuePlayerObjectCache = new ConcurrentObjectCache<>();
     /**
      * The object cache of the queue promise
      */
-    private final @NonNull ObjectCache<String, Promise<QueueInfo>> promiseObjectCache = new LocalConcurrentObjectCache<>();
+    private final @NonNull ObjectCache<String, Promise<QueueInfo>> promiseObjectCache = new ConcurrentObjectCache<>();
 
     /**
      * Lock the queue player
@@ -38,7 +38,7 @@ public final class QueueRegistry {
         Promise<QueueInfo> promise = new Promise<>();
         this.promiseObjectCache.add(queuePlayer.getXuid(), promise);
 
-        PlorexAPI.getInstance().getBridgeRepository().publish(
+        StrayAPI.getPublisherRepository().publish(
                 RequestPlayerStatusPacket.create(
                         queuePlayer.getXuid(),
                         queuePlayer.getName(),
@@ -54,8 +54,6 @@ public final class QueueRegistry {
                 Paradox.getInstance(),
                 () -> {
                     if (!this.promiseObjectCache.contains(queuePlayer.getXuid())) return;
-
-                    System.out.println("Cancelling!!");
 
                     promise.completeExceptionally(new IllegalStateException("The request has timed out!"));
 

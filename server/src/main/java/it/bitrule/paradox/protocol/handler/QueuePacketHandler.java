@@ -10,9 +10,9 @@ import it.bitrule.paradox.protocol.RequestPlayerStatusPacket;
 import it.bitrule.paradox.protocol.ResponsePlayerStatusPacket;
 import it.bitrule.paradox.object.QueuePlayer;
 import it.bitrule.paradox.registry.QueueRegistry;
-import it.bitrule.plorex.shared.PlorexAPI;
-import it.bitrule.plorex.shared.protocol.handler.InboundHandler;
-import it.bitrule.plorex.shared.utils.concurrency.Promise;
+import it.bitrule.stray.common.StrayAPI;
+import it.bitrule.stray.common.protocol.handler.InboundHandler;
+import it.bitrule.stray.common.utils.concurrency.Promise;
 import lombok.NonNull;
 
 public final class QueuePacketHandler {
@@ -23,7 +23,7 @@ public final class QueuePacketHandler {
             throw new IllegalStateException("PlayerStatusUpdatePacket is not fully initialized!");
         }
 
-        if (!packet.getServerName().equalsIgnoreCase(PlorexAPI.getInstance().getServerName())) return;
+        if (!packet.getServerName().equalsIgnoreCase(StrayAPI.getInstance().getServerName())) return;
 
         int priority = packet.getPriority();
         if (priority == -1) {

@@ -7,7 +7,7 @@ import cn.nukkit.utils.TextFormat;
 import it.bitrule.paradox.object.QueuePlayer;
 import it.bitrule.paradox.protocol.RequestPlayerStatusPacket;
 import it.bitrule.paradox.registry.QueueRegistry;
-import it.bitrule.plorex.shared.PlorexAPI;
+import it.bitrule.stray.common.StrayAPI;
 
 public final class LeaveQueueCommand extends Command {
 
@@ -32,7 +32,7 @@ public final class LeaveQueueCommand extends Command {
             return true;
         }
 
-        PlorexAPI.getInstance().getBridgeRepository().publish(
+        StrayAPI.getPublisherRepository().publish(
                 RequestPlayerStatusPacket.create(
                         queuePlayer.getXuid(),
                         queuePlayer.getName(),

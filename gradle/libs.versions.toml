@@ -20,4 +20,4 @@ mot = "cn.nukkit:nukkit:MOT-SNAPSHOT"
 
 stray-server = { module = "it.bitrule.stray:server", version.ref = "stray" }
 stray-proxy = { module = "it.bitrule.stray:proxy", version.ref = "stray" }
-stray-shared = { module = "it.bitrule.stray:common", version.ref = "stray" }
+stray-common = { module = "it.bitrule.stray:common", version.ref = "stray" }

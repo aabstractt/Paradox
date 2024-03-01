@@ -7,7 +7,7 @@ import cn.nukkit.event.player.PlayerQuitEvent;
 import it.bitrule.paradox.object.QueuePlayer;
 import it.bitrule.paradox.protocol.RequestPlayerStatusPacket;
 import it.bitrule.paradox.registry.QueueRegistry;
-import it.bitrule.plorex.shared.PlorexAPI;
+import it.bitrule.stray.common.StrayAPI;
 import lombok.NonNull;
 
 public final class PlayerQuitListener implements Listener {
@@ -22,7 +22,7 @@ public final class PlayerQuitListener implements Listener {
                 .orElse(null);
         if (queuePlayer == null) return;
 
-        PlorexAPI.getInstance().getBridgeRepository().publish(
+        StrayAPI.getPublisherRepository().publish(
                 RequestPlayerStatusPacket.create(
                         queuePlayer.getXuid(),
                         queuePlayer.getName(),

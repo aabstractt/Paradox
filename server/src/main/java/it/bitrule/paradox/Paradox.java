@@ -12,8 +12,7 @@ import it.bitrule.paradox.protocol.RequestPlayerStatusPacket;
 import it.bitrule.paradox.protocol.ResponsePlayerStatusPacket;
 import it.bitrule.paradox.protocol.handler.QueuePacketHandler;
 import it.bitrule.paradox.object.QueuePlayer;
-import it.bitrule.plorex.shared.PlorexAPI;
-import it.bitrule.plorex.shared.repository.impl.BridgeRepository;
+import it.bitrule.stray.common.StrayAPI;
 import lombok.Getter;
 import lombok.NonNull;
 
@@ -43,13 +42,11 @@ public final class Paradox extends PluginBase {
     public void onEnable() {
         instance = this;
 
-        BridgeRepository bridgeRepository = PlorexAPI.getInstance().getBridgeRepository();
-        bridgeRepository.registerPacket(
+        StrayAPI.getPublisherRepository().registerPacket(
                 new RequestPlayerStatusPacket(),
                 new ResponsePlayerStatusPacket()
         );
-
-        bridgeRepository.getPacketHandlers().add(new QueuePacketHandler());
+        StrayAPI.getPublisherRepository().addPacketHandler(new QueuePacketHandler());
 
         this.getServer().getCommandMap().register("joinqueue", new JoinQueueCommand("joinqueue", "Join the queue for a server"));
         this.getServer().getCommandMap().register("leavequeue", new LeaveQueueCommand("leavequeue", "Leave the queue for a server"));
@@ -108,7 +105,7 @@ public final class Paradox extends PluginBase {
                 queuePlayer.setPosition(position++);
             }
 
-            PlorexAPI.getInstance().getBridgeRepository().publish(
+            StrayAPI.getPublisherRepository().publish(
                     ResponsePlayerStatusPacket.create(
                             queuePlayer.getXuid(),
                             serverDisplayName,
@@ -183,6 +180,6 @@ public final class Paradox extends PluginBase {
     }
 
     private @NonNull String getServerDisplayName() {
-        return PlorexAPI.getInstance().getServerName() + (this.getServer().hasWhitelist() ? " &c(Whitelisted)" : "");
+        return StrayAPI.getInstance().getServerName() + (this.getServer().hasWhitelist() ? " &c(Whitelisted)" : "");
     }
 }

@@ -1,7 +1,7 @@
 package it.bitrule.paradox.protocol;
 
-import it.bitrule.plorex.shared.protocol.CloudByteStream;
-import it.bitrule.plorex.shared.protocol.CloudPacket;
+import it.bitrule.stray.common.protocol.CloudByteStream;
+import it.bitrule.stray.common.protocol.CloudPacket;
 import lombok.Getter;
 import lombok.NonNull;
 import org.jetbrains.annotations.Nullable;
