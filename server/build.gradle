@@ -4,7 +4,7 @@ plugins {
 }
 
 dependencies {
-    compileOnly libs.plorex.server.get()
+    compileOnly libs.stray.server.get()
     compileOnly libs.mot.get()
 
     compileOnly files("lib/winker-server-2023.06.19.jar")
