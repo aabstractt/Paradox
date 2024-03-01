@@ -18,6 +18,6 @@ annotations = "org.jetbrains:annotations:24.0.1"
 waterdog = "dev.waterdog.waterdogpe:waterdog:2.0.0-SNAPSHOT"
 mot = "cn.nukkit:nukkit:MOT-SNAPSHOT"
 
-plorex-server = { module = "it.bitrule.stray:server", version.ref = "stray" }
-plorex-proxy = { module = "it.bitrule.stray:proxy", version.ref = "stray" }
-plorex-shared = { module = "it.bitrule.stray:common", version.ref = "stray" }
+stray-server = { module = "it.bitrule.stray:server", version.ref = "stray" }
+stray-proxy = { module = "it.bitrule.stray:proxy", version.ref = "stray" }
+stray-shared = { module = "it.bitrule.stray:common", version.ref = "stray" }
