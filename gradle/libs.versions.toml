@@ -1,5 +1,5 @@
 [versions]
-plorex = "2024.0223.3"
+stray = "2024.0301.1"
 
 [plugins]
 shadow = "com.github.johnrengelman.shadow:7.1.2"
@@ -18,6 +18,6 @@ annotations = "org.jetbrains:annotations:24.0.1"
 waterdog = "dev.waterdog.waterdogpe:waterdog:2.0.0-SNAPSHOT"
 mot = "cn.nukkit:nukkit:MOT-SNAPSHOT"
 
-plorex-server = { module = "it.bitrule.plorex:server", version.ref = "plorex" }
-plorex-proxy = { module = "it.bitrule.plorex:proxy", version.ref = "plorex" }
-plorex-shared = { module = "it.bitrule.plorex:shared", version.ref = "plorex" }
+plorex-server = { module = "it.bitrule.stray:server", version.ref = "stray" }
+plorex-proxy = { module = "it.bitrule.stray:proxy", version.ref = "stray" }
+plorex-shared = { module = "it.bitrule.stray:common", version.ref = "stray" }
