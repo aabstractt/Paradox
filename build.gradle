@@ -33,7 +33,7 @@ subprojects {
         implementation rootProject.libs.annotations.get()
         implementation rootProject.libs.lombok.get()
 
-        compileOnly rootProject.libs.plorex.shared.get()
+        compileOnly rootProject.libs.stray.common.get()
 
         annotationProcessor rootProject.libs.lombok.get()
     }
