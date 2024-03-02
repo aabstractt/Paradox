@@ -1,3 +1,1 @@
 rootProject.name = "Paradox"
-
-include("common", "server")

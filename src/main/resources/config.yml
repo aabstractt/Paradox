@@ -1,0 +1,35 @@
+HCF:
+  online: |-
+    &7---------------
+    &3&lHCF&r
+    &7Players: &f<players-online>&7/&f<max-players> &7(<players-queued>)
+    &eClick to join
+    &7---------------
+  offline: |-
+    &7-----------
+    &3&lHCF&r
+    &cOffline
+    &7-----------
+  maintenance: |-
+    &7---------------
+    &3&lHCF&r
+    &7Players: &f<players-online>&7/&f<max-players> &7(<players-queued>)
+    &eClick to join
+    &7---------------
+
+
+scoreboard:
+  title: "&b&lInfinity&r &7- &fLobby 1"
+  lines:
+    server_date: "  "
+    nothing_1: "&7"
+    self_rank: "&3&l│&r&f Rank: &7"
+    nothing_2: "&3&l│&r&f Coins: &60"
+    nothing_3: "&c"
+    network_online: "&3&l│&r&f Online: &b"
+    nothing_4: "&3"
+    queue_title: "&bQueue"
+    queue_server: "&3 "
+    queue_slot: "&7 Position: &f"
+    queue_empty: "&m"
+    nothing_6: "&bplay.infinitymcpe.com"

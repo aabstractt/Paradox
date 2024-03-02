@@ -7,48 +7,70 @@ plugins {
     id 'maven-publish'
     id 'idea'
     alias(libs.plugins.shadow)
+    alias(libs.plugins.nukkitPluginYAML)
 }
 
-subprojects {
-    version = rootProject.version
+apply plugin: ASpotlessPlugin
+apply plugin: PublishPlugin
+apply plugin: CommonPlugin
+apply plugin: 'java'
 
-    apply plugin: ASpotlessPlugin
-    apply plugin: PublishPlugin
-    apply plugin: CommonPlugin
-    apply plugin: 'java'
+repositories {
+    mavenLocal()
+}
 
-    repositories {
-        mavenLocal()
+//Automatically download dependencies source code
+idea {
+    module {
+        downloadSources = true
+        downloadJavadoc = false
+    }
+}
+
+dependencies {
+    implementation libs.annotations.get()
+    implementation libs.lombok.get()
+
+    compileOnly libs.stray.common.get()
+    compileOnly libs.stray.server.get()
+    compileOnly libs.mot.get()
+
+    compileOnly files("lib/winker-server-2023.06.19.jar")
+
+    annotationProcessor libs.lombok.get()
+}
+
+tasks {
+    build {
+        dependsOn(spotlessApply)
+        dependsOn(shadowJar)
     }
 
-    //Automatically download dependencies source code
-    idea {
-        module {
-            downloadSources = true
-            downloadJavadoc = false
-        }
+    shadowJar {
+        archiveFileName.set(this.name + "-Server-v" + this.version + ".jar")
     }
 
-    dependencies {
-        implementation rootProject.libs.annotations.get()
-        implementation rootProject.libs.lombok.get()
-
-        compileOnly rootProject.libs.stray.common.get()
-
-        annotationProcessor rootProject.libs.lombok.get()
+    compileJava {
+        options.encoding = "UTF-8"
+        options.compilerArgs.add("-Xpkginfo:always")
     }
+}
 
-    tasks {
-        build {
-            dependsOn(spotlessApply)
-        }
-    }
+tasks.withType(AbstractCopyTask).configureEach {
+    duplicatesStrategy = DuplicatesStrategy.INCLUDE
+}
 
-    tasks.withType(AbstractCopyTask).configureEach {
-        duplicatesStrategy = DuplicatesStrategy.INCLUDE
-    }
+java {
+    withSourcesJar()
+}
 
-    java {
-        withSourcesJar()
-    }
+nukkit {
+    main = "it.bitrule.paradox.Paradox"
+    api = ["1.0.0"]
+    version = "${project.version}"
+    authors = ["bitrule"]
+    description = "${findProperty("plugin-description")}"
+    name = "${findProperty("plugin-name")}"
+
+    softDepend = ["Stray"]
 }
