@@ -11,7 +11,7 @@ public final class BlockBreakListener implements Listener {
     @EventHandler
     public void onBlockBreakEvent(@NonNull BlockBreakEvent ev) {
         Player player = ev.getPlayer();
-        if (player.isCreative()) return;
+        if (player.isCreative() && player.hasPermission("paradox.admin")) return;
 
         ev.setCancelled();
     }

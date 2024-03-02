@@ -11,7 +11,7 @@ public final class BlockPlaceListener implements Listener {
     @EventHandler
     public void onBlockPlaceEvent(@NonNull BlockPlaceEvent ev) {
         Player player = ev.getPlayer();
-        if (player.isCreative()) return;
+        if (player.isCreative() && player.hasPermission("paradox.admin")) return;
 
         ev.setCancelled();
     }
