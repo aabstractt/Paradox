@@ -10,7 +10,6 @@ import dev.aabstractt.winker.account.Account;
 import dev.aabstractt.winker.manager.AccountManager;
 import dev.aabstractt.winker.permissible.Group;
 import it.bitrule.paradox.command.LinkNPCCommand;
-import it.bitrule.paradox.command.UpCommand;
 import it.bitrule.paradox.listener.*;
 import it.bitrule.stray.common.registry.MonitorRegistry;
 import it.bitrule.stray.common.server.ServerInfo;
@@ -39,11 +38,10 @@ public final class Paradox extends PluginBase {
         this.getServer().getPluginManager().registerEvents(new EntityDamageListener(), this);
         this.getServer().getPluginManager().registerEvents(new PlayerLocallyInitializedListener(), this);
         this.getServer().getPluginManager().registerEvents(new PlayerJoinListener(), this);
-        this.getServer().getPluginManager().registerEvents(new PlayerChatListener(), this);
+        this.getServer().getPluginManager().registerEvents(new PlayerChatListener(this), this);
         this.getServer().getPluginManager().registerEvents(new PlayerQuitListener(), this);
 
         this.getServer().getCommandMap().register("linknpc", new LinkNPCCommand("linknpc", "Link an entity to a server"));
-        this.getServer().getCommandMap().register("up", new UpCommand("up", "Teleport up by a number of blocks"));
 
         EventListener.scoreboardReplacer = this::replacePlaceholders;
 

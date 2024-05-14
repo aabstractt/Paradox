@@ -7,10 +7,17 @@ import cn.nukkit.event.player.PlayerChatEvent;
 import cn.nukkit.utils.TextFormat;
 import dev.aabstractt.winker.account.Account;
 import dev.aabstractt.winker.manager.AccountManager;
+import it.bitrule.paradox.Paradox;
 import it.bitrule.stray.common.utils.MinecraftUtils;
 import lombok.NonNull;
+import lombok.RequiredArgsConstructor;
 
+import java.util.List;
+
+@RequiredArgsConstructor
 public final class PlayerChatListener implements Listener {
+
+    private final @NonNull Paradox plugin;
 
     @EventHandler
     public void onPlayerChatEvent(@NonNull PlayerChatEvent ev) {
@@ -22,6 +29,13 @@ public final class PlayerChatListener implements Listener {
             message = TextFormat.clean(MinecraftUtils.restripText(message));
         } else {
             message = TextFormat.colorize(message);
+        }
+
+        List<String> blockedWords = this.plugin.getConfig().getStringList("blocked-words");
+        if (blockedWords != null) {
+            for (String blockedWord : blockedWords) {
+                message = message.replace(blockedWord, "****");
+            }
         }
 
         if (message.isEmpty()) {
@@ -45,6 +59,6 @@ public final class PlayerChatListener implements Listener {
             return;
         }
 
-        ev.setFormat(TextFormat.colorize(prefix + source.getName() + TextFormat.DARK_GRAY + ": " + suffix + message));
+        ev.setFormat(TextFormat.colorize("<first_tag>" + prefix + source.getName() + "<second_tag>" + TextFormat.DARK_GRAY + ": " + suffix + message));
     }
 }
