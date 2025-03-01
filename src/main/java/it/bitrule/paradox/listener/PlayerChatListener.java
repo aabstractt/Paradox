@@ -7,6 +7,7 @@ import cn.nukkit.event.player.PlayerChatEvent;
 import cn.nukkit.utils.TextFormat;
 import dev.aabstractt.winker.account.Account;
 import dev.aabstractt.winker.manager.AccountManager;
+import dev.aabstractt.winker.permissible.Group;
 import it.bitrule.paradox.Paradox;
 import it.bitrule.stray.common.utils.MinecraftUtils;
 import lombok.NonNull;
@@ -51,14 +52,18 @@ public final class PlayerChatListener implements Listener {
             return;
         }
 
-        String prefix = account.getHighestGroup().getPrefix();
-        String suffix = account.getHighestGroup().getSuffix();
-        if (prefix == null && suffix == null) {
+        Group group = account.getHighestGroup();
+        String prefix = group.getPrefix();
+        String suffix = group.getSuffix();
+        if (prefix == null || suffix == null) {
             ev.setCancelled();
 
             return;
         }
 
-        ev.setFormat(TextFormat.colorize("<first_tag>" + prefix + source.getName() + "<second_tag>" + TextFormat.DARK_GRAY + ": " + suffix + message));
+        String lastColor = TextFormat.getLastColors(TextFormat.colorize(prefix));
+        if (!group.getName().equalsIgnoreCase("default")) lastColor += " ";
+
+        ev.setFormat(TextFormat.colorize("<first_tag>" + prefix + "<subscription_prefix>" + lastColor + source.getName() + TextFormat.DARK_GRAY + ": " + suffix + message));
     }
 }

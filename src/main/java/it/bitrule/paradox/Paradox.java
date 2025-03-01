@@ -9,6 +9,8 @@ import cn.nukkit.utils.TextFormat;
 import dev.aabstractt.winker.account.Account;
 import dev.aabstractt.winker.manager.AccountManager;
 import dev.aabstractt.winker.permissible.Group;
+import it.bitrule.hermonia.model.ProfileModel;
+import it.bitrule.hermonia.registry.ProfileRegistry;
 import it.bitrule.paradox.command.LinkNPCCommand;
 import it.bitrule.paradox.listener.*;
 import it.bitrule.stray.common.registry.MonitorRegistry;
@@ -33,6 +35,7 @@ public final class Paradox extends PluginBase {
     public void onEnable() {
         this.saveDefaultConfig();
 
+        this.getServer().getPluginManager().registerEvents(new PlayerInteractListener(), this);
         this.getServer().getPluginManager().registerEvents(new BlockPlaceListener(), this);
         this.getServer().getPluginManager().registerEvents(new BlockBreakListener(), this);
         this.getServer().getPluginManager().registerEvents(new EntityDamageListener(), this);
@@ -46,6 +49,7 @@ public final class Paradox extends PluginBase {
         EventListener.scoreboardReplacer = this::replacePlaceholders;
 
         this.getServer().getScheduler().scheduleRepeatingTask(
+                this,
                 () -> {
                     Level level = this.getServer().getDefaultLevel();
 
@@ -114,6 +118,13 @@ public final class Paradox extends PluginBase {
             long now = System.currentTimeMillis();
 
             return "&8" + DATE_FORMAT.format(now) + " &7" + HOUR_DATE_FORMAT.format(now);
+        }
+
+        if (placeholder.equalsIgnoreCase("self_coins")) {
+            ProfileModel profileModel = ProfileRegistry.getInstance().getSafelyProfile(source.getLoginChainData().getXUID());
+            if (profileModel == null) return "0";
+
+            return String.valueOf(profileModel.getCoins());
         }
 
         LocalPlayer localPlayer = StrayServer.getInstance()

@@ -3,7 +3,7 @@ stray = "2024.0302.2"
 
 [plugins]
 shadow = "com.github.johnrengelman.shadow:7.1.2"
-spotless = "com.diffplug.spotless:6.17.0"
+spotless = "com.diffplug.spotless:7.0.0.BETA4"
 bukkitPluginYAML = "net.minecrell.plugin-yml.bukkit:0.5.1"
 nukkitPluginYAML = "net.minecrell.plugin-yml.nukkit:0.5.1"
 
@@ -21,3 +21,5 @@ mot = "cn.nukkit:nukkit:MOT-SNAPSHOT"
 stray-server = { module = "it.bitrule.stray:server", version.ref = "stray" }
 stray-proxy = { module = "it.bitrule.stray:proxy", version.ref = "stray" }
 stray-common = { module = "it.bitrule.stray:common", version.ref = "stray" }
+
+miwiklark = "it.bitrule.miwiklark:miwiklark-core:2024.0417.14"

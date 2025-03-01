@@ -33,9 +33,12 @@ dependencies {
 
     compileOnly libs.stray.common.get()
     compileOnly libs.stray.server.get()
-    compileOnly libs.mot.get()
+    compileOnly libs.miwiklark.get()
 
+    implementation files("lib/FormAPI.jar")
     compileOnly files("lib/winker-server-2023.06.19.jar")
+    compileOnly files("lib/Hermonia-2024.0513.1.jar")
+    compileOnly files("lib/nukkit.jar")
 
     annotationProcessor libs.lombok.get()
 }
