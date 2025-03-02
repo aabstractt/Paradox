@@ -17,8 +17,8 @@ import it.bitrule.stray.common.registry.MonitorRegistry;
 import it.bitrule.stray.common.server.ServerInfo;
 import it.bitrule.stray.common.server.ServerStatus;
 import it.bitrule.stray.common.server.queue.QueueSlot;
+import it.bitrule.stray.server.ScoreboardManager;
 import it.bitrule.stray.server.StrayServer;
-import it.bitrule.stray.server.listener.EventListener;
 import it.bitrule.stray.server.player.LocalPlayer;
 import lombok.NonNull;
 import org.jetbrains.annotations.Nullable;
@@ -46,7 +46,9 @@ public final class Paradox extends PluginBase {
 
         this.getServer().getCommandMap().register("linknpc", new LinkNPCCommand("linknpc", "Link an entity to a server"));
 
-        EventListener.scoreboardReplacer = this::replacePlaceholders;
+        ScoreboardManager.replacer = this::replacePlaceholders;
+
+        System.out.println("Paradox has been enabled!");
 
         this.getServer().getScheduler().scheduleRepeatingTask(
                 this,
@@ -67,7 +69,7 @@ public final class Paradox extends PluginBase {
                                 .orElse(null);
                         ServerStatus serverStatus = serverInfo != null ? serverInfo.getServerStatus() : ServerStatus.OFFLINE;
 
-                        String text = this.getConfig().getNested(serverName.toLowerCase() + "." + serverStatus.name().toLowerCase(), "");
+                        String text = this.getConfig().getString(serverName.toLowerCase() + "." + serverStatus.name().toLowerCase(), "");
                         if (text == null || text.isEmpty()) continue;
 
                         entity.setNameTag(TextFormat.colorize(text
@@ -77,7 +79,7 @@ public final class Paradox extends PluginBase {
                                 .replaceAll("<max-players>", String.valueOf(serverInfo != null ? serverInfo.getMaxSlots() : 0))
                                 .replaceAll("<players-queued>", String.valueOf(serverInfo != null ? serverInfo.getQueuedPlayers() : 0))
                         ));
-                        entity.setNameTagAlwaysVisible();
+                        entity.setNameTagAlwaysVisible(true);
                         entity.setNameTagVisible(true);
                     }
 
@@ -122,7 +124,7 @@ public final class Paradox extends PluginBase {
 
         if (placeholder.equalsIgnoreCase("self_coins")) {
             ProfileModel profileModel = ProfileRegistry.getInstance().getSafelyProfile(source.getLoginChainData().getXUID());
-            if (profileModel == null) return "0";
+            if (profileModel == null) return "-1";
 
             return String.valueOf(profileModel.getCoins());
         }

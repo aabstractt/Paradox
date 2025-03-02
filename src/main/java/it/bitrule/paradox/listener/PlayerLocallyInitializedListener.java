@@ -3,7 +3,7 @@ package it.bitrule.paradox.listener;
 import cn.nukkit.Player;
 import cn.nukkit.event.EventHandler;
 import cn.nukkit.event.Listener;
-import cn.nukkit.event.player.PlayerLocallyInitializedEvent;
+import cn.nukkit.event.player.PlayerLoginEvent;
 import cn.nukkit.level.Location;
 import it.bitrule.stray.common.utils.concurrency.ConcurrentObjectCache;
 import it.bitrule.stray.common.utils.concurrency.ObjectCache;
@@ -14,7 +14,7 @@ public final class PlayerLocallyInitializedListener implements Listener {
     public final static @NonNull ObjectCache<String, Location> SPAWN_CACHE = new ConcurrentObjectCache<>();
 
     @EventHandler
-    public void onPlayerLocallyInitializedEvent(@NonNull PlayerLocallyInitializedEvent ev) {
+    public void onPlayerLocallyInitializedEvent(@NonNull PlayerLoginEvent ev) {
         Player player = ev.getPlayer();
 
         SPAWN_CACHE.add(player.getLoginChainData().getXUID(), player.getLocation());

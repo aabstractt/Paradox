@@ -26,8 +26,8 @@ public final class PlayerJoinListener implements Listener {
 
         player.setGamemode(Player.SURVIVAL);
         player.setHealth(20);
-        player.getFoodData().setLevel(20);
-        player.setFoodEnabled(false);
+        player.getFoodData().setFood(20);
+        player.getFoodData().setEnabled(false);
 
         player.getInventory().setItem(0, new ItemCompass()
                 .setCustomName(SERVER_SELECTOR_DISPLAY_NAME)

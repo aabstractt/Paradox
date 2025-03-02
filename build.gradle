@@ -31,14 +31,17 @@ dependencies {
     implementation libs.annotations.get()
     implementation libs.lombok.get()
 
-    compileOnly libs.stray.common.get()
+    compileOnly libs.stray.utils.global.get()
+    compileOnly libs.stray.utils.server.get()
+    compileOnly libs.stray.scoreboard.get()
     compileOnly libs.stray.server.get()
+    compileOnly libs.stray.common.get()
+
     compileOnly libs.miwiklark.get()
 
-    implementation files("lib/FormAPI.jar")
-    compileOnly files("lib/winker-server-2023.06.19.jar")
-    compileOnly files("lib/Hermonia-2024.0513.1.jar")
-    compileOnly files("lib/nukkit.jar")
+    compileOnly files("libs/winker-server-2023.06.19.jar")
+    compileOnly files("libs/Hermonia-2024.0513.1.jar")
+    compileOnly files("libs/powernukkitxx.jar")
 
     annotationProcessor libs.lombok.get()
 }
@@ -69,7 +72,7 @@ java {
 
 nukkit {
     main = "it.bitrule.paradox.Paradox"
-    api = ["1.0.0"]
+    api = ["2.0.0"]
     version = "${project.version}"
     authors = ["bitrule"]
     description = "${findProperty("plugin-description")}"

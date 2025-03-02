@@ -8,11 +8,9 @@ import cn.nukkit.event.EventHandler;
 import cn.nukkit.event.Listener;
 import cn.nukkit.event.entity.ProjectileLaunchEvent;
 import cn.nukkit.event.player.PlayerInteractEvent;
+import cn.nukkit.form.window.SimpleForm;
 import cn.nukkit.item.Item;
 import cn.nukkit.utils.TextFormat;
-import com.denzelcode.form.FormAPI;
-import com.denzelcode.form.event.SimpleFormButtonClickEvent;
-import com.denzelcode.form.window.SimpleWindowForm;
 import it.bitrule.stray.common.registry.MonitorRegistry;
 import it.bitrule.stray.common.server.ServerInfo;
 import it.bitrule.stray.common.server.ServerStatus;
@@ -33,32 +31,23 @@ public final class PlayerInteractListener implements Listener {
         if (item == null || item.isNull()) return;
 
         if (item.getCustomName().equals(PlayerJoinListener.COSMETICS_DISPLAY_NAME)) {
-            Server.getInstance().getCommandMap().dispatch(player, "cosmetics");
+            Server.getInstance().executeCommand(player, "cosmetics");
 
             return;
         }
 
         if (!item.getCustomName().equals(PlayerJoinListener.SERVER_SELECTOR_DISPLAY_NAME)) return;
 
-        SimpleWindowForm simpleWindowForm = FormAPI.simpleWindowForm("server-selector", "Server Selector");
+        SimpleForm form = new SimpleForm().title("Server Selector");
         for (String server : this.servers) {
-            simpleWindowForm.addButton(server, serverButton(server));
+            form.addButton(serverButton(server), _void -> Server.getInstance()
+                    .executeCommand(
+                            player,
+                            "joinqueue " + server
+                    ));
         }
 
-        player.showFormWindow(simpleWindowForm);
-    }
-
-    @EventHandler
-    public void onSimpleFormButtonClickEvent(SimpleFormButtonClickEvent ev) {
-        Player source = ev.getPlayer();
-        if (source == null || !source.isOnline() || ev.isClosed()) return;
-
-        if (!ev.getForm().getName().equals("server-selector")) return;
-
-        Server.getInstance().dispatchCommand(
-                source,
-                "joinqueue " + ev.getButton().getName()
-        );
+        form.send(player);
     }
 
     @EventHandler
