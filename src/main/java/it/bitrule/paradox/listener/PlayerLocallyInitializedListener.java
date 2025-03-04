@@ -16,7 +16,5 @@ public final class PlayerLocallyInitializedListener implements Listener {
     @EventHandler
     public void onPlayerLocallyInitializedEvent(@NonNull PlayerLoginEvent ev) {
         Player player = ev.getPlayer();
-
-        SPAWN_CACHE.add(player.getLoginChainData().getXUID(), player.getLocation());
     }
 }

@@ -39,19 +39,18 @@ public final class PlayerJoinListener implements Listener {
                 .setCustomName(COSMETICS_DISPLAY_NAME)
         );
 
-        player.teleport(player.getLevel().getSafeSpawn());
+        player.teleport(player.getLevel().getSpawnLocation());
+        player.setImmobile(true);
 
         ev.setJoinMessage(TextFormat.colorize("&8[&b+&8]&3 " + player.getName()));
-
-        PlayerLocallyInitializedListener.SPAWN_CACHE
-                .findById(player.getLoginChainData().getXUID())
-                .ifPresent(player::teleport);
 
         Server.getInstance().getScheduler().scheduleDelayedTask(
                 () -> {
                     if (player.isInsideOfSolid()) {
-                        player.teleport(player.getLevel().getSafeSpawn());
+                        player.teleport(player.getLevel().getSpawnLocation());
                     }
+
+                    player.setImmobile(false);
                 },
                 40
         );
