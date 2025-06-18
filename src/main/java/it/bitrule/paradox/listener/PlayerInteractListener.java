@@ -65,6 +65,10 @@ public final class PlayerInteractListener implements Listener {
                         ),
                         10
                 );
+
+        ev.setCancelled();
+
+        shooter.setMotion(ev.getEntity().getMotion().clone().normalize().multiply(4));
     }
 
     public static @NonNull String serverButton(@NonNull String serverName) {

@@ -33,6 +33,8 @@ class CommonPlugin : Plugin<Project> {
 
         project.repositories {
             mavenCentral()
+            mavenLocal()
+
             maven {
                 name = "plorexRepository"
                 url = uri("https://maven.pkg.github.com/Plorex-Services/mvn-repo/")

@@ -9,7 +9,7 @@ import cn.nukkit.utils.TextFormat;
 import dev.aabstractt.winker.account.Account;
 import dev.aabstractt.winker.manager.AccountManager;
 import dev.aabstractt.winker.permissible.Group;
-import it.bitrule.hermonia.model.ProfileModel;
+import it.bitrule.hermonia.components.model.ProfileModel;
 import it.bitrule.hermonia.registry.ProfileRegistry;
 import it.bitrule.paradox.command.LinkNPCCommand;
 import it.bitrule.paradox.listener.*;
